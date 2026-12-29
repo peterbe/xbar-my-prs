@@ -1,11 +1,8 @@
 import { styleText } from "node:util";
+
 import { Command } from "commander";
-import {
-	getPrs,
-	type PrInfo,
-	type PrInfoGroups,
-	TimeoutError,
-} from "./get-prs";
+
+import { getPrs, type PrInfo, type PrInfoGroups, TimeoutError } from "./get-prs";
 import { comparePrInfoGroups, getPrsBefore, savePrs } from "./memory";
 
 const isTTY = !!process.stdout.isTTY;
@@ -134,10 +131,7 @@ function printPrInfo(pr: PrInfo) {
 		title = `${title.slice(0, MAX_TITLE_LENGTH - 1)}…`;
 	}
 	if (
-		pr.reviews.some(
-			(review) =>
-				review.state === "CHANGES_REQUESTED" || review.state === "APPROVED",
-		)
+		pr.reviews.some((review) => review.state === "CHANGES_REQUESTED" || review.state === "APPROVED")
 	) {
 		title += "  ";
 	}

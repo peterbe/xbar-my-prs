@@ -1,28 +1,26 @@
 {
 	"name": "xbars",
-	"module": "index.ts",
-	"type": "module",
 	"private": true,
+	"type": "module",
+	"module": "index.ts",
 	"scripts": {
 		"dev": "bun run --watch src/my-prs.ts",
-		"build": "bun build src/my-prs.ts --target=bun --outfile out/my-prs --compile --bytecode",
-		"lint": "biome check",
-		"lint:fix": "biome check --write --unsafe",
-		"postinstall": "bunx @biomejs/biome migrate --write",
+		"build": "bun compile src/my-prs.ts --target=bun --outfile out/my-prs --trim --production",
+		"format": "bun fmt",
+		"lint:fix": "bun lint --fix",
 		"prepare": "husky"
-	},
-	"devDependencies": {
-		"@biomejs/biome": "2.6.12",
-		"@types/bun": "1.5.0",
-		"husky": "^9.1.7"
-	},
-	"peerDependencies": {
-		"typescript": "^5"
 	},
 	"dependencies": {
 		"@donedeal0/superdiff": "^4.3.2",
 		"commander": "^15.1.0",
 		"date-fns": "^4.4.0",
 		"octokit": "^5.0.7"
+	},
+	"devDependencies": {
+		"@types/bun": "1.5.0",
+		"husky": "^9.1.7"
+	},
+	"peerDependencies": {
+		"typescript": "^5"
 	}
 }

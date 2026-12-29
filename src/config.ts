@@ -22,9 +22,7 @@ export async function getGlobalConfig(): Promise<GlobalConfig> {
 		throw new Error(`The file ${CONFIG_FILE_PATH} is missing the key "token".`);
 	}
 	if (!username) {
-		throw new Error(
-			`The file ${CONFIG_FILE_PATH} is missing the key "username".`,
-		);
+		throw new Error(`The file ${CONFIG_FILE_PATH} is missing the key "username".`);
 	}
 
 	return {

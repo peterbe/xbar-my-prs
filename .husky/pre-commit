@@ -1,4 +1,5 @@
 #!/bin/bash
 # bun test
 bun run lint:fix
+bun run format
 git update-index --again

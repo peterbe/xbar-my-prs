@@ -15,10 +15,7 @@ export async function savePrs(groups: PrInfoGroups): Promise<void> {
 	await memoryFile.write(JSON.stringify(groups, undefined, 2));
 }
 
-export function comparePrInfoGroups(
-	groups: PrInfoGroups,
-	groupsBefore: PrInfoGroups,
-) {
+export function comparePrInfoGroups(groups: PrInfoGroups, groupsBefore: PrInfoGroups) {
 	const alerts: string[] = [];
 	if (groupsBefore) {
 		for (const status of ["open", "closed"] as const) {
@@ -26,19 +23,13 @@ export function comparePrInfoGroups(
 			const afterCount = groups[status].length;
 			if (afterCount > beforeCount) {
 				const recentlyRemovedOrAdded = groups[status].filter((pr) => {
-					return !groupsBefore[status].some(
-						(prBefore) => prBefore.pull_number === pr.pull_number,
-					);
+					return !groupsBefore[status].some((prBefore) => prBefore.pull_number === pr.pull_number);
 				});
 				// console.log({ recentlyRemoved });
 				if (status === "open") {
-					alerts.push(
-						`Opened: ${recentlyRemovedOrAdded.map((pr) => `"${pr.title}"`).join(", ")}`,
-					);
+					alerts.push(`Opened: ${recentlyRemovedOrAdded.map((pr) => `"${pr.title}"`).join(", ")}`);
 				} else {
-					alerts.push(
-						`Closed: ${recentlyRemovedOrAdded.map((pr) => `"${pr.title}"`).join(", ")}`,
-					);
+					alerts.push(`Closed: ${recentlyRemovedOrAdded.map((pr) => `"${pr.title}"`).join(", ")}`);
 					// console.log({ status }, recentlyRemovedOrAdded, "???");
 				}
 			} else {
@@ -48,24 +39,18 @@ export function comparePrInfoGroups(
 
 					for (const [key, value] of Object.entries(pr)) {
 						if (key === "reviews") {
-							alerts.push(
-								...compareReviews(pr, value as PrReviewInfo[], prBefore[key]),
-							);
+							alerts.push(...compareReviews(pr, value as PrReviewInfo[], prBefore[key]));
 						}
 						if (key === "labels") {
 							const names = new Set(pr.labels.map((label) => label.name));
 							const beforeValue = prBefore.labels;
-							const namesBefore = new Set(
-								beforeValue.map((label) => label.name),
-							);
+							const namesBefore = new Set(beforeValue.map((label) => label.name));
 							if (areSetsEqual(names, namesBefore)) {
 								continue;
 							}
 
 							const newLabels = [...names].filter((n) => !namesBefore.has(n));
-							const removedLabels = [...namesBefore].filter(
-								(n) => !names.has(n),
-							);
+							const removedLabels = [...namesBefore].filter((n) => !names.has(n));
 							if (newLabels.length > 0 && removedLabels.length > 0) {
 								alerts.push(
 									`PR "${shortTitle(pr.title)}" new label${newLabels.length > 1 ? "s" : ""}: ${newLabels.join(", ")} and removed label${removedLabels.length > 1 ? "s" : ""}: ${removedLabels.join(", ")}`,
@@ -90,9 +75,7 @@ export function comparePrInfoGroups(
 								if (key === "updated_at") {
 									alerts.push(`PR "${shortTitle(pr.title)}" updated`);
 								} else if (key === "body") {
-									alerts.push(
-										`PR "${shortTitle(pr.title)}" description changed`,
-									);
+									alerts.push(`PR "${shortTitle(pr.title)}" description changed`);
 								} else {
 									// console.log({ key, value, beforeValue });
 									alerts.push(
@@ -129,11 +112,7 @@ function areSetsEqual<T>(set1: Set<T>, set2: Set<T>): boolean {
 	return true;
 }
 
-function compareReviews(
-	pr: PrInfo,
-	reviews: PrReviewInfo[],
-	reviewsBefore: PrReviewInfo[],
-) {
+function compareReviews(pr: PrInfo, reviews: PrReviewInfo[], reviewsBefore: PrReviewInfo[]) {
 	const alerts: string[] = [];
 	const reviewsFlat = reviews.map((r) => JSON.stringify(r));
 	const reviewsBeforeFlat = reviewsBefore.map((r) => JSON.stringify(r));
@@ -141,9 +120,7 @@ function compareReviews(
 		if (reviewFlat !== reviewsBeforeFlat[index]) {
 			const review = reviews[index];
 			if (!review) return;
-			alerts.push(
-				`${review.reviewer} ${review.state} on "${shortTitle(pr.title)}"`,
-			);
+			alerts.push(`${review.reviewer} ${review.state} on "${shortTitle(pr.title)}"`);
 		}
 	});
 	return alerts;

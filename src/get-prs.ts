@@ -1,5 +1,6 @@
 import { formatDistance } from "date-fns/formatDistance";
 import { Octokit } from "octokit";
+
 import { getGlobalConfig } from "./config";
 
 const DEFAULT_TIMEOUT = 5000;
@@ -77,9 +78,7 @@ export async function getPrs(): Promise<PrInfoGroups> {
 async function getOctokit() {
 	const { token } = await getGlobalConfig();
 	if (!token) {
-		throw new Error(
-			"You have not set up a GitHub Personal Access Token. Run `github token`.",
-		);
+		throw new Error("You have not set up a GitHub Personal Access Token. Run `github token`.");
 	}
 
 	const octokit = new Octokit({ auth: token });
