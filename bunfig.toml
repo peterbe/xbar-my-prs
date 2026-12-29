@@ -1,0 +1,10 @@
+[fmt]
+useTabs = true
+printWidth = 100
+semi = true
+sortImports = true
+sortPackageJson = true
+
+[lint.rules]
+"import/no-unused-modules" = "error" # or "warn"
+

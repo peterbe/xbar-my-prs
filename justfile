@@ -16,10 +16,14 @@ run: build
 ship: build
     cp out/my-prs ~/Library/Application\ Support/xbar/plugins/my-prs.1m.bin
 
+lint:
+    bun lint
+
 lintfix:
     bun run lint:fix
 
-format: lintfix
+format:
+    bun run format
 
 upgrade:
     bun update --interactive --minimum-release-age=86400 && bun install
